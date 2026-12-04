@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-03T21:14:29.295Z",
- "pricesUpdatedAt": "2026-12-03T21:14:28.543Z",
+ "updatedAt": "2026-12-04T10:53:17.859Z",
+ "pricesUpdatedAt": "2026-12-04T10:53:17.163Z",
  "entries": [
   {
    "sym": "AKAM",
@@ -638,10 +638,10 @@
    "refClose": 282.4,
    "last": {
     "date": "2026-12-03",
-    "close": 263.55,
-    "pct": -6.65,
+    "close": 263.5,
+    "pct": -6.67,
     "spy": -2.37,
-    "vs": -4.28
+    "vs": -4.3
    },
    "perf": {
     "w1": {
@@ -2385,7 +2385,7 @@
  ],
  "indexes": {
   "year": 2026,
-  "updatedAt": "2026-12-03T21:14:29.295Z",
+  "updatedAt": "2026-12-04T10:53:17.859Z",
   "items": [
    {
     "name": "Dow Jones",
