@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T08:08:03.125Z",
+ "generatedAt": "2026-12-10T09:55:52.843Z",
  "source": "live",
  "universe": "S&P 500",
  "lastCandle": "2026-12-09 13:30:00",
@@ -8,8 +8,8 @@
  "counts": {
   "breakout": 3,
   "setup": 41,
-  "watch": 83,
-  "none": 376
+  "watch": 82,
+  "none": 377
  },
  "breakouts": [
   {
@@ -21,7 +21,7 @@
    "stop": 703.41,
    "target": 805.14,
    "rsi": 65.2,
-   "rvol": 1.74,
+   "rvol": 1.73,
    "distFromHigh": 0.7
   },
   {
@@ -45,7 +45,7 @@
    "stop": 1233.66,
    "target": 1365.86,
    "rsi": 72.2,
-   "rvol": 2.48,
+   "rvol": 2.47,
    "distFromHigh": 0.55
   }
  ],
@@ -83,7 +83,7 @@
    "stop": 188.8,
    "target": 211.18,
    "rsi": 67,
-   "rvol": 1.94,
+   "rvol": 1.92,
    "distFromHigh": -0.68
   },
   {
@@ -95,7 +95,7 @@
    "stop": 28.59,
    "target": 32.22,
    "rsi": 60.1,
-   "rvol": 1.75,
+   "rvol": 1.74,
    "distFromHigh": -0.67
   },
   {
@@ -107,7 +107,7 @@
    "stop": 182.49,
    "target": 203.78,
    "rsi": 67.7,
-   "rvol": 1.34,
+   "rvol": 1.33,
    "distFromHigh": 0
   },
   {
@@ -119,7 +119,7 @@
    "stop": 184.71,
    "target": 202.52,
    "rsi": 60.4,
-   "rvol": 1.59,
+   "rvol": 1.58,
    "distFromHigh": -0.87
   },
   {
@@ -131,7 +131,7 @@
    "stop": 40.71,
    "target": 43.8,
    "rsi": 60,
-   "rvol": 2.56,
+   "rvol": 2.54,
    "distFromHigh": -1.64
   },
   {
@@ -143,7 +143,7 @@
    "stop": 383.85,
    "target": 462.08,
    "rsi": 76.8,
-   "rvol": 1.39,
+   "rvol": 1.38,
    "distFromHigh": 0.72
   },
   {
@@ -167,7 +167,7 @@
    "stop": 333.79,
    "target": 370.69,
    "rsi": 66.1,
-   "rvol": 1.43,
+   "rvol": 1.42,
    "distFromHigh": -0.2
   }
  ],
