@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-12T10:09:16.701Z",
- "pricesUpdatedAt": "2026-12-12T10:09:16.013Z",
+ "updatedAt": "2026-12-12T11:24:22.629Z",
+ "pricesUpdatedAt": "2026-12-12T11:24:21.950Z",
  "entries": [
   {
    "sym": "CASY",
@@ -2845,7 +2845,7 @@
  ],
  "indexes": {
   "year": 2026,
-  "updatedAt": "2026-12-12T10:09:16.700Z",
+  "updatedAt": "2026-12-12T11:24:22.629Z",
   "items": [
    {
     "name": "Dow Jones",
