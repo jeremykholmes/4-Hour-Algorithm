@@ -79,9 +79,23 @@ NYSE holidays and weekends are skipped, and New York daylight saving time is han
 
 You can still scan any time from **Actions → Scan and publish → Run workflow**.
 
-GitHub sometimes starts scheduled runs 5–30 minutes late when it's busy. The site always shows when the last scan finished, and flags it if a scan looks overdue.
+GitHub can start scheduled runs hours late. The site always shows when the last scan finished, and flags it if a scan looks overdue. An automatic start whose candle has already been scanned is skipped, so you don't get the same results twice.
 
-To change the times, edit the `cron` lines and the `gate` job in `.github/workflows/scan.yml`, and the matching `SLOTS` line in `docs/index.html`. The holiday list in both files covers through 2027.
+### On-time scans (outside timer)
+
+A free timer such as cron-job.org can start each scan on time. GitHub's own schedule stays on as a backup.
+
+1. On GitHub, go to your profile picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**. Choose **Only select repositories** and pick this one. Under **Repository permissions**, set **Actions** to **Read and write**. Copy the token. Treat it like a password, and note its expiry date: the timer stops working when it expires.
+2. Sign up at cron-job.org and create a cron job:
+   - URL: `https://api.github.com/repos/jeremykholmes/4-Hour-Algorithm/actions/workflows/scan.yml/dispatches`
+   - Schedule: Monday–Friday at 1:50 PM, time zone **America/New_York**
+   - Request method: **POST**
+   - Headers: `Authorization` = `Bearer <your token>`, `Accept` = `application/vnd.github+json`, `Content-Type` = `application/json`
+   - Request body: `{"ref":"main","inputs":{"timer":"true"}}`
+3. Create a second job the same way for 4:20 PM.
+4. Use the timer's test button. A new run should appear in the **Actions** tab within a minute. If the latest candle is already scanned, it finishes in seconds without scanning or emailing.
+
+To change the times, edit the `cron` lines in `.github/workflows/scan.yml` (and your outside timer), and the matching `SLOTS` line in `docs/index.html`. The holiday lists in `scripts/due.mjs` and `docs/index.html` cover through 2027.
 
 ## Changing the stock list
 
@@ -93,6 +107,7 @@ If you upgrade your Twelve Data plan, add a repository **variable** (not secret)
 
 - **Red X on a run in the Actions tab:** click it, then the **scan** step, to see the error. "API key" errors mean the secret is missing or mistyped. If a scan fails, the site keeps showing the previous results.
 - **Scans stop after a couple of months:** GitHub pauses schedules in repositories with no activity for 60 days. The scan's own commits normally count as activity, but if it happens, the Actions tab shows an **Enable workflow** button.
+- **A ticker says "No trades since…":** it was probably bought out, renamed or delisted. Remove it from `sp500.txt` or `symbols.txt`.
 - **One ticker shows "No data":** check the symbol in `symbols.txt` matches what Twelve Data uses.
 
 ## Running it on your own computer

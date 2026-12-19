@@ -18,6 +18,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { HALF_DAYS } from "./due.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "docs", "data", "latest.json");
@@ -172,7 +173,7 @@ export function toFourHour(raw) {
   const m = new Map();
   for (const b of raw) {
     const { date, min } = nyParts(b.t);
-    if (min < 570 || min >= 960) continue;              // outside 9:30-16:00
+    if (min < 570 || min >= (HALF_DAYS.includes(date) ? 780 : 960)) continue;   // outside 9:30-16:00 (13:00 on half days)
     const key = `${date} ${min < 810 ? "09:30:00" : "13:30:00"}`;
     const c = m.get(key);
     if (!c) m.set(key, { t: key, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v });
@@ -196,6 +197,20 @@ export function closedOnly(bars, cutoffIso) {
     const date = b.t.slice(0, 10), end = b.t.slice(11, 16) === "09:30" ? 810 : 960;
     return date < now.date || (date === now.date && now.min >= end);
   });
+}
+
+// The candle this scan is about: the most common latest candle across all stocks.
+export function scanCandle(results) {
+  const n = new Map();
+  for (const r of results) if (r.lastTime) n.set(r.lastTime, (n.get(r.lastTime) || 0) + 1);
+  return [...n].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : -1))[0]?.[0] ?? null;
+}
+// Stocks whose prices stopped on an earlier day (bought out, renamed, delisted or halted)
+// get no score: their old numbers would otherwise rank alongside today's.
+export function dropStale(results) {
+  const day = scanCandle(results)?.slice(0, 10);
+  return results.map(r => r.lastTime && r.lastTime.slice(0, 10) < day
+    ? { sym: r.sym, tier: "error", score: -1, err: `No trades since ${r.lastTime.slice(0, 10)}. It may have been bought out, renamed or delisted.` } : r);
 }
 
 // Only the top few breakouts keep the "breakout" label; the rest become "setting up".
@@ -236,7 +251,7 @@ function summarize(out) {
   const counts = { breakout: 0, setup: 0, watch: 0, none: 0 };
   ok.forEach(r => counts[r.tier]++);
   return {
-    generatedAt: out.generatedAt, source: out.source, universe: out.universe, lastCandle: ok.length ? ok[0].lastTime : null,
+    generatedAt: out.generatedAt, source: out.source, universe: out.universe, lastCandle: scanCandle(ok),
     scored: out.ok, requested: out.requested, counts,
     breakouts: ok.filter(r => r.tier === "breakout").map(pick),
     settingUp: ok.filter(r => r.tier === "setup").slice(0, 10).map(pick),
@@ -269,7 +284,7 @@ async function main() {
     try { pre = await fetchAllAlpaca(syms); }
     catch (e) { console.error(`Alpaca request failed: ${e.message}`); process.exit(1); }
   } else console.log(`Scanning ${syms.length} stocks${SAMPLE ? " (sample data)" : ` from Twelve Data at ${PACE}/min, about ${Math.ceil(syms.length / PACE)} min`}`);
-  const results = [];
+  let results = [];
   for (let i = 0; i < syms.length; i++) {
     const s = syms[i], t0 = Date.now();
     try {
@@ -287,6 +302,8 @@ async function main() {
     if (!SAMPLE && !pre && i < syms.length - 1) { const wait = gap - (Date.now() - t0); if (wait > 0) await sleep(wait); }
   }
 
+  results = dropStale(results);
+  for (const r of results) if (r.err) console.log(`  ${r.sym.padEnd(6)} not scored: ${r.err}`);
   const ok = results.filter(r => r.tier !== "error").length;
   if (pre && ok < syms.length * 0.8) {
     console.error(`Only ${ok} of ${syms.length} stocks returned enough Alpaca data, so the previous results were kept.`);
