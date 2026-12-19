@@ -1,15 +1,15 @@
 {
- "generatedAt": "2026-12-19T00:47:16.592Z",
+ "generatedAt": "2026-12-19T01:28:15.660Z",
  "source": "live",
  "universe": "S&P 500",
  "lastCandle": "2026-12-18 13:30:00",
- "scored": 503,
+ "scored": 500,
  "requested": 503,
  "counts": {
   "breakout": 3,
-  "setup": 52,
-  "watch": 96,
-  "none": 352
+  "setup": 51,
+  "watch": 93,
+  "none": 353
  },
  "breakouts": [
   {
@@ -18,9 +18,9 @@
    "price": 102.09,
    "chg": 1.33,
    "entry": 102.09,
-   "stop": 97,
-   "target": 112.28,
-   "rsi": 71.8,
+   "stop": 96.96,
+   "target": 112.36,
+   "rsi": 71.5,
    "rvol": 1.56,
    "distFromHigh": 0.01
   },
@@ -30,9 +30,9 @@
    "price": 50.04,
    "chg": 1.4,
    "entry": 50.04,
-   "stop": 48.63,
-   "target": 52.86,
-   "rsi": 68.5,
+   "stop": 48.62,
+   "target": 52.87,
+   "rsi": 68.4,
    "rvol": 1.81,
    "distFromHigh": 0.83
   },
@@ -43,7 +43,7 @@
    "chg": 2.04,
    "entry": 23.6,
    "stop": 22.79,
-   "target": 25.21,
+   "target": 25.22,
    "rsi": 66.1,
    "rvol": 1.06,
    "distFromHigh": 0.51
@@ -56,9 +56,9 @@
    "price": 139.81,
    "chg": 0.62,
    "entry": 139.81,
-   "stop": 132.27,
-   "target": 154.89,
-   "rsi": 63.6,
+   "stop": 132.21,
+   "target": 155,
+   "rsi": 63.5,
    "rvol": 0.9,
    "distFromHigh": 0.34
   },
@@ -68,9 +68,9 @@
    "price": 133.74,
    "chg": 1.49,
    "entry": 133.74,
-   "stop": 124.05,
-   "target": 153.12,
-   "rsi": 74.1,
+   "stop": 123.96,
+   "target": 153.29,
+   "rsi": 73.9,
    "rvol": 1.51,
    "distFromHigh": 1.33
   },
@@ -81,8 +81,8 @@
    "chg": 0.05,
    "entry": 19.51,
    "stop": 18.5,
-   "target": 21.52,
-   "rsi": 64.4,
+   "target": 21.54,
+   "rsi": 64.3,
    "rvol": 1.72,
    "distFromHigh": -0.48
   },
@@ -104,8 +104,8 @@
    "price": 21.42,
    "chg": -1.43,
    "entry": 21.42,
-   "stop": 20.22,
-   "target": 23.82,
+   "stop": 20.21,
+   "target": 23.84,
    "rsi": 56.7,
    "rvol": 2.86,
    "distFromHigh": -1.45
@@ -128,9 +128,9 @@
    "price": 491.69,
    "chg": 1.75,
    "entry": 491.69,
-   "stop": 454.87,
-   "target": 565.32,
-   "rsi": 74.4,
+   "stop": 454.64,
+   "target": 565.79,
+   "rsi": 74.3,
    "rvol": 1.03,
    "distFromHigh": 1.52
   },
@@ -140,9 +140,9 @@
    "price": 198.08,
    "chg": 0.87,
    "entry": 198.08,
-   "stop": 186.69,
-   "target": 220.86,
-   "rsi": 71.3,
+   "stop": 186.6,
+   "target": 221.03,
+   "rsi": 71.1,
    "rvol": 1.12,
    "distFromHigh": 0.56
   },
@@ -152,9 +152,9 @@
    "price": 71.82,
    "chg": 0.64,
    "entry": 71.82,
-   "stop": 66.93,
-   "target": 81.59,
-   "rsi": 64.4,
+   "stop": 66.9,
+   "target": 81.65,
+   "rsi": 64.2,
    "rvol": 0.89,
    "distFromHigh": 0.29
   },
@@ -164,13 +164,17 @@
    "price": 158.1,
    "chg": -0.15,
    "entry": 158.1,
-   "stop": 151.52,
-   "target": 171.25,
+   "stop": 151.53,
+   "target": 171.24,
    "rsi": 62,
    "rvol": 1.55,
    "distFromHigh": -1.29
   }
  ],
- "failed": [],
+ "failed": [
+  "AES",
+  "KVUE",
+  "TECH"
+ ],
  "site": "https://jeremykholmes.github.io/4-Hour-Algorithm/"
 }
