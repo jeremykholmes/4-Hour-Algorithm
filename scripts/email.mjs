@@ -43,7 +43,7 @@ export function buildDigest(s) {
     ? `Midday update, scanned ${azTime(s.generatedAt)} Arizona time, on the closed 9:30 AM-1:30 PM ET candle.`
     : `After-close update, scanned ${azTime(s.generatedAt)} Arizona time, on the closed 1:30-4:00 PM ET candle.`);
   if (candleDay !== nyDate(s.generatedAt)) lines.push(`Note: the latest closed candle is from ${shortDate(candleDay)}.`);
-  lines.push("", `BREAKOUTS (just closed above their two-week high with trend, momentum and volume behind them; the top 3 in the ${s.universe || "scan"})`, "");
+  lines.push("", `BREAKOUTS (just closed above their two-week high with trend, momentum and volume behind them; the top stock in the ${s.universe || "scan"})`, "");
   lines.push(bo.length ? bo.map(block).join("\n\n") : (midday ? "No breakouts right now." : "No breakouts today."));
   lines.push("", "SETTING UP (strong and near their two-week high, not broken out yet; top 5 by score)", "");
   lines.push(su.length ? su.map(block).join("\n\n") : "None right now.");

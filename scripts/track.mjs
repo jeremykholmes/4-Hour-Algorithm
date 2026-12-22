@@ -11,7 +11,7 @@
 // Rules
 // - Breakout date = trading day of the scan's latest candle. Breakout price = the
 //   scan's entry price the first time the stock was flagged.
-// - At most 3 breakouts a day: the day's highest-scoring ones across all scans.
+// - At most 1 breakout a day: the day's highest-scoring one across all scans.
 //   A later scan can replace an earlier, lower-scoring pick from the same day.
 // - A stock flagged again within 7 calendar days of its last entry is not added twice,
 //   unless that entry already hit its sell limit (target): then it can be added again.
@@ -44,7 +44,7 @@ const args = process.argv.slice(2);
 const PRICES = args.includes("--prices");
 const files = args.filter(a => !a.startsWith("--"));
 const REPEAT_DAYS = 7;
-const PER_DAY = 3;
+const PER_DAY = 1;
 const ALPACA = !!(process.env.ALPACA_API_KEY_ID && process.env.ALPACA_API_SECRET_KEY);
 
 export const HORIZONS = [

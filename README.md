@@ -1,6 +1,6 @@
 # 4 Hour Algorithm Breakouts
 
-A free, always-on website that scans the S&P 500 on 4-hour candles twice each trading day, as each candle closes, ranks every stock by momentum-breakout setup, and flags the top 3 breakouts.
+A free, always-on website that scans the S&P 500 on 4-hour candles twice each trading day, as each candle closes, ranks every stock by momentum-breakout setup, and flags the top breakout.
 
 - **The scan** runs on GitHub Actions on a schedule. It pulls candles from Twelve Data, scores each stock, and saves `docs/data/latest.json`.
 - **The website** is GitHub Pages serving `docs/`. It reads the latest results, so anyone with the link sees them without logging in.
@@ -55,7 +55,7 @@ Only the 3 highest-scoring breakouts keep the Breakout label each scan; any othe
 
 ## Email after every scan
 
-The workflow emails the digest (top 3 breakouts and top 5 setting up, each with entry, stop and sell limit) as soon as each scheduled scan saves its results. It sends from your Gmail to itself using a Gmail app password:
+The workflow emails the digest (the top breakout and top 5 setting up, each with entry, stop and sell limit) as soon as each scheduled scan saves its results. It sends from your Gmail to itself using a Gmail app password:
 
 1. Your Google account needs 2-Step Verification turned on (myaccount.google.com → Security).
 2. Go to myaccount.google.com/apppasswords, create one named "4 Hour Algorithm", and copy the 16-character password.

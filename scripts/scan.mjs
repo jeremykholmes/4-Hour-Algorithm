@@ -10,7 +10,7 @@
 //   TWELVE_DATA_API_KEY                         symbols.txt only (8 calls/minute, ~13 minutes).
 //   --sample                                    invented prices, no key needed.
 //
-// Only the TOP_BREAKOUTS highest-scoring breakouts keep the "breakout" tier;
+// Only the TOP_BREAKOUTS highest-scoring breakout(s) keep the "breakout" tier;
 // any others are shown as "setting up".
 //
 // Optional env: CALLS_PER_MINUTE (Twelve Data, default 8)
@@ -30,7 +30,7 @@ const KEY = process.env.TWELVE_DATA_API_KEY;
 const PACE = Math.max(1, Number(process.env.CALLS_PER_MINUTE) || 8);
 const ALPACA_ID = process.env.ALPACA_API_KEY_ID, ALPACA_SECRET = process.env.ALPACA_API_SECRET_KEY;
 const ALPACA = !SAMPLE && !!(ALPACA_ID && ALPACA_SECRET);
-const TOP_BREAKOUTS = 3;
+const TOP_BREAKOUTS = 1;
 const KEEP_QUIET = 40;
 const PINNED_RANGE = 0.004;  // ATR under 0.4% of price = pinned (S&P 500 stocks normally run 0.8% or more)     // candles kept for stocks with no signal, to keep the JSON small
 
@@ -213,12 +213,12 @@ export function dropStale(results) {
     ? { sym: r.sym, tier: "error", score: -1, err: `No trades since ${r.lastTime.slice(0, 10)}. It may have been bought out, renamed or delisted.` } : r);
 }
 
-// Only the top few breakouts keep the "breakout" label; the rest become "setting up".
+// Only the top breakout(s) keep the "breakout" label; the rest become "setting up".
 export function capBreakouts(results, n = TOP_BREAKOUTS) {
   const bo = results.filter(r => r.tier === "breakout").sort((a, b) => b.score - a.score);
   bo.slice(n).forEach((r, i) => {
     r.tier = "setup";
-    r.parts.push([`Breakout #${n + i + 1} this scan`, 0, 0, `Only the top ${n} breakouts are flagged each scan`]);
+    r.parts.push([`Breakout #${n + i + 1} this scan`, 0, 0, (n === 1 ? "Only the top breakout is flagged each scan" : `Only the top ${n} breakouts are flagged each scan`)]);
   });
   return bo.length;
 }
